@@ -16,11 +16,13 @@ import { SearchOverlay } from "./SearchOverlay";
 import { PRIMARY_NAV } from "@/config/navigation";
 import { SITE_CONFIG } from "@/config/site";
 import { useCartContext } from "@/features/cart/CartContext";
+import { useWishlist } from "@/hooks/useWishlist";
 import { cn } from "@/lib/utils/cn";
 
 export function Header() {
   const pathname = usePathname();
   const { itemCount, openCart } = useCartContext();
+  const { count: wishlistCount } = useWishlist();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
 
@@ -94,10 +96,18 @@ export function Header() {
 
             <Link
               href="/wishlist"
-              aria-label="Wishlist"
-              className="hidden h-11 w-11 items-center justify-center rounded-[var(--radius-control)] text-black transition-colors hover:bg-blush hover:text-burgundy sm:inline-flex"
+              aria-label={`Wishlist (${wishlistCount} saved)`}
+              className="relative hidden h-11 w-11 items-center justify-center rounded-[var(--radius-control)] text-black transition-colors hover:bg-blush hover:text-burgundy sm:inline-flex"
             >
               <Heart className="h-5 w-5" strokeWidth={1.7} />
+              {wishlistCount > 0 && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-1.5 right-1.5 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-burgundy px-1 text-[9px] font-bold text-blush"
+                >
+                  {wishlistCount}
+                </span>
+              )}
             </Link>
 
             <Link

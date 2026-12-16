@@ -117,7 +117,7 @@ All secrets belong exclusively in `.env.local` (never committed):
 ## Phased Roadmap
 
 - [x] **Phase 1 — Design Tokens & Layout** (Tokens, self-hosted Aileron + Poppins, placeholder logo SVGs, responsive shell, UI primitives, Supabase/Paystack interfaces, RLS schema)
-- [ ] **Phase 2 — Storefront** (Full Home, Shop with filters/sort/search/pagination/quick-add, Product Detail, Wishlist, About, Contact, FAQ, Shipping & Returns)
+- [x] **Phase 2 — Storefront** (24-product seeded repository behind `src/lib/db` & `src/services`, full Home, URL-synced Shop with filters/sort/search/pagination & mobile slide-in drawer, Product Detail with zoom/size guide/JSON-LD, guest Wishlist, About, Contact, FAQ, Shipping & Returns)
 - [ ] **Phase 3 — Auth, Cart & Checkout** (Guest-to-account cart merge at checkout, Customer Dashboard, Paystack TEST NGN checkout)
 - [ ] **Phase 4 — Role-Protected Admin (`/admin`)** (Admin auth, KPI dashboard, Product CRUD + multi-image upload, Order status management, Customers & Taxonomy)
 - [ ] **Phase 5 — Personalisation** (Behaviour tracking & "Recommended for you" rails with bestseller fallbacks)

@@ -4,3 +4,7 @@ export {
   createSupabaseServerClient,
   createSupabaseServiceClient,
 } from "./supabase-client";
+export {
+  getProductRepository,
+  MockProductRepository,
+} from "./mock-product-repository";

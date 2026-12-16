@@ -24,11 +24,23 @@ export interface PaginatedResult<T> {
   hasMore: boolean;
 }
 
+export interface ShopFilterFacets {
+  categories: Category[];
+  collections: Collection[];
+  sizes: string[];
+  colors: { name: string; hex: string }[];
+  minPriceNgn: number;
+  maxPriceNgn: number;
+}
+
 export interface ProductRepository {
   list(filters?: ProductFilterParams): Promise<PaginatedResult<Product>>;
   getBySlug(slug: string): Promise<Product | null>;
+  getByIds(ids: string[]): Promise<Product[]>;
+  getRelated(product: Product, limit?: number): Promise<Product[]>;
   listCategories(): Promise<Category[]>;
   listCollections(): Promise<Collection[]>;
+  getFilterFacets(): Promise<ShopFilterFacets>;
 }
 
 export interface OrderRepository {
