@@ -37,8 +37,11 @@ __pycache__/
 *.py[cod]
 
 # Build outputs and logs
+.next/
+out/
 dist/
 build/
+*.tsbuildinfo
 *.log
 
 # OS and editor files

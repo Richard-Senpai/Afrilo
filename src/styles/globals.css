@@ -1,0 +1,93 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/**
+ * Tailwind v4 theme bridge bound directly to src/styles/tokens.css.
+ * Keeps every utility class aligned with the single design-tokens file.
+ */
+@theme inline {
+  --color-burgundy: var(--color-burgundy);
+  --color-blush: var(--color-blush);
+  --color-muted-rose: var(--color-muted-rose);
+  --color-black: var(--color-black);
+  --color-white: var(--color-white);
+
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-sans: var(--font-body);
+
+  --radius-control: var(--radius-control);
+  --radius-card: var(--radius-card);
+  --radius-editorial: var(--radius-editorial);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--surface-page);
+    color: var(--ink-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  ::selection {
+    background-color: var(--color-blush);
+    color: var(--color-burgundy);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-burgundy);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle editorial skeleton pulse (zero layout shift) */
+@keyframes afrilo-pulse {
+  0%,
+  100% {
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.afrilo-skeleton {
+  background-color: var(--color-blush);
+  animation: afrilo-pulse 1.8s var(--ease-editorial) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
