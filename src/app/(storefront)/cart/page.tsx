@@ -1,13 +1,31 @@
-import { PhasePlaceholder } from "@/components/layout/PhasePlaceholder";
+/**
+ * Full Shopping Bag Page (/cart).
+ */
 
-export const metadata = { title: "Shopping Bag" };
+import type { Metadata } from "next";
+import { Container } from "@/components/ui";
+import { CartPageClient } from "@/components/cart/CartPageClient";
+
+export const metadata: Metadata = {
+  title: "Shopping Bag",
+  description: "Review your Afrilo bag before proceeding to Paystack checkout.",
+};
 
 export default function CartPage() {
   return (
-    <PhasePlaceholder
-      phase="Coming in Phase 3 — Auth, Cart & Checkout"
-      title="Your Shopping Bag"
-      description="Your full bag view with quantity controls, guest-to-account checkout handoff, and personalised recommendations arrives in Phases 3 & 5. You can also test the slide-in Bag Drawer from the header right now."
-    />
+    <div className="py-10 lg:py-16">
+      <Container>
+        <header className="mb-10 border-b border-[var(--border-subtle)] pb-8">
+          <p className="text-xs font-medium uppercase tracking-[0.16em] text-muted-rose">
+            Your Selection
+          </p>
+          <h1 className="mt-2 font-heading text-4xl font-extrabold text-burgundy sm:text-5xl">
+            Shopping Bag
+          </h1>
+        </header>
+
+        <CartPageClient />
+      </Container>
+    </div>
   );
 }

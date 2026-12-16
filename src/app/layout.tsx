@@ -11,6 +11,7 @@ import { getPublicEnv } from "@/config/env";
 import { SITE_CONFIG } from "@/config/site";
 import { CartProvider } from "@/features/cart/CartContext";
 import { WishlistProvider } from "@/features/wishlist/WishlistContext";
+import { AuthProvider } from "@/features/auth/AuthContext";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
@@ -27,7 +28,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en" className={`${aileron.variable} ${poppins.variable}`}>
       <body className="min-h-dvh bg-white font-body text-black antialiased">
         <WishlistProvider>
-          <CartProvider>{children}</CartProvider>
+          <CartProvider>
+            <AuthProvider>{children}</AuthProvider>
+          </CartProvider>
         </WishlistProvider>
       </body>
     </html>

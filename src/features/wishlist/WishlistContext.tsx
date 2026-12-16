@@ -25,6 +25,7 @@ interface WishlistContextValue {
   isWishlisted: (productId: string) => boolean;
   toggleWishlist: (productId: string) => void;
   removeFromWishlist: (productId: string) => void;
+  replaceIds: (nextIds: string[]) => void;
   clearWishlist: () => void;
   exportForLoginMerge: () => string[];
 }
@@ -77,6 +78,10 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
     setIds((prev) => prev.filter((id) => id !== productId));
   }, []);
 
+  const replaceIds = useCallback((nextIds: string[]) => {
+    setIds(nextIds);
+  }, []);
+
   const clearWishlist = useCallback(() => setIds([]), []);
 
   const exportForLoginMerge = useCallback(() => [...ids], [ids]);
@@ -89,6 +94,7 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
       isWishlisted,
       toggleWishlist,
       removeFromWishlist,
+      replaceIds,
       clearWishlist,
       exportForLoginMerge,
     }),
@@ -98,6 +104,7 @@ export function WishlistProvider({ children }: { children: ReactNode }) {
       isWishlisted,
       toggleWishlist,
       removeFromWishlist,
+      replaceIds,
       clearWishlist,
       exportForLoginMerge,
     ]

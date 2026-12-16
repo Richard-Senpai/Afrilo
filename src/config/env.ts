@@ -25,7 +25,12 @@ export function getServerEnv() {
     ...pub,
     supabaseServiceRoleKey: process.env.SUPABASE_SERVICE_ROLE_KEY ?? "",
     paystackSecretKey: process.env.PAYSTACK_SECRET_KEY ?? "",
-    paystackWebhookSecret: process.env.PAYSTACK_WEBHOOK_SECRET ?? "",
+    paystackWebhookSecret:
+      process.env.PAYSTACK_WEBHOOK_SECRET ??
+      process.env.PAYSTACK_SECRET_KEY ??
+      "",
+    resendApiKey: process.env.RESEND_API_KEY ?? "",
+    emailFrom: process.env.EMAIL_FROM ?? "Afrilo Atelier <onboarding@resend.dev>",
   };
 }
 
@@ -34,6 +39,16 @@ export function isSupabaseConfigured(): boolean {
   return Boolean(
     supabaseUrl &&
       supabaseAnonKey &&
-      !supabaseUrl.includes("your-project-ref")
+      !supabaseUrl.includes("your-project-ref") &&
+      !supabaseAnonKey.includes("your-supabase")
+  );
+}
+
+export function isSupabaseServiceConfigured(): boolean {
+  const { supabaseServiceRoleKey } = getServerEnv();
+  return Boolean(
+    isSupabaseConfigured() &&
+      supabaseServiceRoleKey &&
+      !supabaseServiceRoleKey.includes("your-supabase")
   );
 }

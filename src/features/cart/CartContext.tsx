@@ -29,6 +29,7 @@ interface CartContextValue {
   addItem: (item: CartItem) => void;
   removeItem: (variantKey: string) => void;
   updateQuantity: (variantKey: string, quantity: number) => void;
+  replaceItems: (nextItems: CartItem[]) => void;
   clearCart: () => void;
 }
 
@@ -96,6 +97,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
+  const replaceItems = useCallback((nextItems: CartItem[]) => {
+    setItems(nextItems);
+  }, []);
+
   const clearCart = useCallback(() => setItems([]), []);
 
   const itemCount = useMemo(
@@ -119,6 +124,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       addItem,
       removeItem,
       updateQuantity,
+      replaceItems,
       clearCart,
     }),
     [
@@ -131,6 +137,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       addItem,
       removeItem,
       updateQuantity,
+      replaceItems,
       clearCart,
     ]
   );

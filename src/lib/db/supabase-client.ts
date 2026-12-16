@@ -3,20 +3,25 @@
  * Kept strictly behind src/lib/db so no page/component imports @supabase/* directly.
  */
 
-import { createBrowserClient, createServerClient } from "@supabase/ssr";
+import { createServerClient } from "@supabase/ssr";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { cookies } from "next/headers";
 import { getPublicEnv, getServerEnv } from "@/config/env";
 
-/** Creates a browser Supabase client using the public anon key (subject to RLS). */
-export function createSupabaseBrowserClient(): SupabaseClient {
+/**
+ * Cookie-less public Supabase client for SSG/public catalog reads (subject to public RLS policies).
+ * Safe inside generateStaticParams and static builds where next/headers cookies() is unavailable.
+ */
+export function createSupabasePublicClient(): SupabaseClient {
   const { supabaseUrl, supabaseAnonKey } = getPublicEnv();
   if (!supabaseUrl || !supabaseAnonKey) {
     throw new Error(
       "Supabase is not configured. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local."
     );
   }
-  return createBrowserClient(supabaseUrl, supabaseAnonKey);
+  return createClient(supabaseUrl, supabaseAnonKey, {
+    auth: { autoRefreshToken: false, persistSession: false },
+  });
 }
 
 /** Creates an SSR server Supabase client bound to Next.js cookies (subject to RLS). */
